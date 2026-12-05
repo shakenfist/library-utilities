@@ -62,9 +62,15 @@ them is generic request tracing written long before the route existed.
   handlers. Tests that call it need to put that back, or the next test
   in the same process inherits it.
 * Run `pre-commit run --all-files` before proposing a commit. It runs
-  `actionlint` over the workflows, `shellcheck` over `tools/`, and
-  `skillsaw` over the agent context. CI runs the same config, so a hook
-  added there is a hook CI enforces.
+  `actionlint` over the workflows, `shellcheck` over `tools/`,
+  `skillsaw` over the agent context, and the source size ratchet. CI
+  runs the same config, so a hook added there is a hook CI enforces.
+* No source file may grow past 1,500 lines, and no file already over it
+  may grow at all, unless the same change raises that file's entry in
+  `tools/source-size-baseline` by hand and the pull request says why the
+  file should grow rather than split. `--update` only ever lowers
+  entries, so growth is always a deliberate edit. Nothing is over the
+  threshold today, so the baseline is empty.
 
 ## Merging goes through the queue
 
