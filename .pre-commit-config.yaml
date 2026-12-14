@@ -33,13 +33,13 @@ repos:
       - id: skillsaw
 
   # The source size ratchet, copied byte for byte from
-  # shakenfist/development's templates/source-size-ratchet/. It
-  # measures every tracked source file against
-  # tools/source-size-baseline, so a file that is already over 1,500
-  # lines may stay that long but may not grow unless the pull request
-  # raises its entry by hand. Nothing here is over the threshold yet,
-  # which is the point of adopting it now: the baseline starts empty
-  # and the first file to cross the line has to say why in a diff.
+  # shakenfist/development's templates/source-size-ratchet/. It makes
+  # two passes. File length: tracked source files against
+  # tools/source-size-baseline (nothing is over 1,500 lines yet, so it
+  # is empty). Comment blocks over 15 lines, in source, YAML, TOML and
+  # .cfg files: against tools/comment-block-baseline, which records the
+  # state at adoption. In both, a file may stay as long as its entry
+  # but may not grow unless the pull request raises the entry by hand.
   # ci.yml's lint job runs `pre-commit run --all-files`, so this hook
   # gates merges and the template's optional CI job is not needed here.
   - repo: local
@@ -56,10 +56,10 @@ repos:
         language: system
         # It measures the whole tree against the baseline, not the
         # files in the commit: a file's verdict depends on its entry in
-        # tools/source-size-baseline, and that file is not source.
+        # a baseline, and the baselines are not source.
         pass_filenames: false
-        # Any source file, the baseline or the exclude file can change
-        # the verdict, including on a commit that touches only one of
-        # the latter two, so there is no `files:` pattern that is not
-        # narrower than what the check reads.
+        # Any tracked file in scope, either baseline or either exclude
+        # file can change the verdict, including on a commit that
+        # touches only one of the latter four, so there is no `files:`
+        # pattern that is not narrower than what the check reads.
         always_run: true

@@ -71,6 +71,15 @@ them is generic request tracing written long before the route existed.
   file should grow rather than split. `--update` only ever lowers
   entries, so growth is always a deliberate edit. Nothing is over the
   threshold today, so the baseline is empty.
+* Comment blocks over 15 lines (`#` comments in .py, .sh, .bash, .yaml,
+  .yml, .toml and .cfg; docstrings and `/* */` are not counted) are
+  ratcheted per file as (total, longest) in
+  `tools/comment-block-baseline`, by the same tool and the same rules.
+  Blank lines do not break a block. Exclusions go in
+  `tools/comment-block-exclude`, separate from
+  `tools/source-size-exclude`, so a generated tree needs a pattern in
+  each. `python3 -I tools/source-size-ratchet.py --report` lists the
+  oversize blocks; move long rationale to `docs/` behind a pointer.
 
 ## Merging goes through the queue
 
