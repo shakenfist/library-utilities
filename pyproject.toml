@@ -22,6 +22,7 @@ dependencies = [
 [project.urls]
 "Homepage" = "https://shakenfist.com"
 "Bug Tracker" = "https://github.com/shakenfist/library-utilities/issues"
+"Commercial support" = "https://mach33labs.com/work-with-us/"
 
 # The tests run from the checkout and must not ship. The exclude below
 # drops them as a package, but include-package-data defaults to true under
